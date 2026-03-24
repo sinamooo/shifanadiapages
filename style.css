@@ -1,0 +1,335 @@
+/* Reset Margin & Padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+body {
+    background-color: #fdfaf5;
+    color: #5d4037;
+}
+/* --- Navigasi Dasar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #6d0f0b;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center; /* Menjaga teks sejajar vertikal */
+}
+
+/* --- Dropdown Logic & Style --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Tombol (SERVICES) agar sama dengan teks menu lain */
+.dropbtn {
+    /* Menghapus total gaya bawaan tombol */
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+    
+    /* Pengaturan Teks (Samakan di sini) */
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    font-family: inherit; /* Ini WAJIB supaya font-nya sama */
+    text-transform: uppercase;
+    letter-spacing: 1px; /* Tambahkan ini kalau mau lebih renggang dikit */
+    
+    /* Menghilangkan perbedaan rendering antar browser */
+    -webkit-appearance: none;
+    line-height: 1;
+}
+
+/* Kotak List Pilihan */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 100;
+    top: 100%; /* Muncul tepat di bawah menu */
+    left: 0;
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+/* Tampilkan saat hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+/* Sembunyikan sementara menu Services */
+.hide-temporary {
+    display: none !important;
+}
+/* --- Button Work --- */
+.btn-work {
+    background-color: #2d72c0;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-work:hover {
+    background-color: #357abd;
+}
+/* Hero Section dengan Pola Garis */
+.hero {
+    display: flex;
+    padding: 60px 10%;
+    align-items: center;
+    gap: 50px;
+    background: repeating-linear-gradient(
+        90deg,
+        #dae9f7,
+        #dae9f7 15px,
+        #fff8e7 15px,
+        #fff8e7 30px
+    );
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 150px 150px 20px 20px;
+    border: 5px solid white;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.05);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    color: #8b4513;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.btn-view {
+    background: white;
+    border: 2px solid #8b4513;
+    color: #8b4513;
+    padding: 12px 25px;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-view:hover {
+    background-color: #8b4513;
+    color: white;
+}
+
+/* Section Cokelat (Info) */
+.info-section {
+    background-color: #a65d39;
+    padding: 60px 10%;
+    display: flex;
+    gap: 30px;
+}
+
+.card {
+    background-color: #fff9e6;
+    padding: 40px;
+    border-radius: 20px;
+    flex: 1;
+    border-bottom: 8px solid #8b4513;
+}
+
+.card h2 {
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    color: #8b4513;
+    font-size: 1.8rem;
+}
+
+.card hr {
+    border: 0;
+    border-top: 1px solid #d2b48c;
+    margin-bottom: 15px;
+}
+/* Container khusus untuk gambar */
+.card-image {
+    display: flex;
+    justify-content: center;  /* Memposisikan gambar ke tengah secara horizontal */
+    align-items: center;      /* Memposisikan gambar ke tengah secara vertikal */
+    gap: 20px;                /* Memberikan jarak antar gambar */
+    flex-wrap: wrap;          /* Supaya gambar turun ke bawah jika layar kecil */
+    margin-top: 20px;
+}
+
+/* Mengatur ukuran gambar agar seragam */
+.card-image img {
+    /* Perbesar ukuran ke 80px atau 100px agar lebih menonjol */
+    width: 90px;              
+    height: 90px;             
+    
+    object-fit: contain;      
+    
+    /* Tambahkan margin horizontal agar tidak terlalu rapat */
+    margin: 0 15px;           
+    
+    /* Berikan sedikit efek bayangan halus agar terlihat lebih 'pop' */
+    filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.1));
+    
+    transition: transform 0.3s ease;
+}
+
+/* Tambahkan ini agar saat di hover ada interaksi yang menarik */
+.card-image img:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0px 6px 12px rgba(0, 0, 0, 0.15));
+}
+/* --- Section Support (BAGIAN BARU) --- */
+
+.support-section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.support-title {
+    font-size: 2.5rem;
+    color: #a65d39;
+    margin-bottom: 40px;
+}
+
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Kolom */
+    gap: 20px;
+}
+
+.support-card {
+    display: flex;
+    align-items: flex-start;
+    background-color: #eef5ff; /* Biru muda */
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #c5def5;
+    text-align: left;
+    gap: 20px;
+    transition: transform 0.3s ease;
+    
+}
+
+.support-card:hover {
+    transform: translateY(-5px);
+}
+
+.support-card .icon {
+    font-size: 2.5rem;
+    width: 50px; /* Tambahkan ini: Sesuaikan lebarnya */
+    display: flex;
+    justify-content: center; /* Agar emoji tetap di tengah wadah 50px */
+    flex-shrink: 0; /* Mencegah icon mengecil jika teks terlalu panjang */
+}
+
+.support-card h3 {
+    color: #4a90e2;
+    margin-bottom: 10px;
+}
+
+.support-card p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #5d4037;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap; /* Tambahkan ini agar aman di layar kecil */
+    gap: 10px; /* Perkecil sedikit gap-nya agar lebih rapi */
+    margin-bottom: 15px; /* Tambahkan jarak ke tombol di bawahnya */
+}
+
+.tag {
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #4a90e2;
+}
+
+.portfolio-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #3b82f6; /* Warna biru yang ada di tag Anda */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.portfolio-btn:hover {
+    background-color: #2563eb; /* Warna biru yang sedikit lebih gelap saat di-hover */
+}
+
+.tag {
+    /* Pastikan tag menggunakan font-style yang sama dengan gambar Anda (Uppercase) */
+    font-size: 0.75rem;
+    color: #3b82f6;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Responsive Design untuk HP */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .hero, .info-section {
+        flex-direction: column;
+        padding: 40px 5%;
+    }
+
+    .support-grid {
+        grid-template-columns: 1fr; /* Jadi 1 kolom di HP */
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+}
